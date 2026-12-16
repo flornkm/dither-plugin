@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { ThemeToggle } from "./components/theme-toggle";
 import { useTheme } from "./utils/theme";
-import { motion, AnimatePresence } from "motion/react";
-import { cn } from "./utils/cn";
-import { detectLanguage, highlight } from "./utils/highlight";
+import { CodeField } from "@flornkm/ui/components/code-field";
+import { cn } from "@flornkm/ui/lib/utils";
 
 const INSTALL_COMMANDS = [
   { label: "npm", command: "npm i dither-plugin" },
@@ -11,45 +10,6 @@ const INSTALL_COMMANDS = [
   { label: "yarn", command: "yarn add dither-plugin" },
   { label: "bun", command: "bun add dither-plugin" },
 ];
-
-function CodeField({ code, prefix }: { code: string; prefix?: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const copy = () => {
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
-
-  return (
-    <div className="flex items-start justify-between gap-3 w-full rounded-xl border border-neutral-200 dark:border-neutral-800 px-4 py-3 overflow-hidden">
-      <div className="min-w-0 flex-1 relative">
-        <pre className="tabular-nums font-normal text-sm whitespace-pre overflow-x-auto scrollbar-none text-neutral-600 dark:text-neutral-300">
-          {prefix && <span className="text-neutral-300 dark:text-neutral-600 mr-2">{prefix}</span>}
-          {highlight(code, detectLanguage(code))}
-        </pre>
-        <div className="pointer-events-none absolute top-0 right-0 bottom-0 w-8 bg-gradient-to-l from-white dark:from-black to-transparent" />
-      </div>
-      <button
-        onClick={copy}
-        className="relative text-sm cursor-pointer text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-300 font-medium h-5 w-12 shrink-0 text-right"
-      >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={copied ? "copied" : "copy"}
-            initial={{ opacity: 0, filter: "blur(2px)", scale: 0.9 }}
-            animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
-            exit={{ opacity: 0, filter: "blur(2px)", scale: 0.9 }}
-            transition={{ duration: 0.12 }}
-            className="block origin-right"
-          >
-            {copied ? "Copied" : "Copy"}
-          </motion.span>
-        </AnimatePresence>
-      </button>
-    </div>
-  );
-}
 
 function App() {
   const { theme, setTheme } = useTheme();

@@ -1,4 +1,4 @@
-import { cn } from "../utils/cn";
+import { cn } from "@flornkm/ui/lib/utils";
 
 export const CopyIcon = ({ className }: { className?: string }) => (
   <svg
