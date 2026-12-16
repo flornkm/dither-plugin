@@ -1,38 +1,19 @@
-@import "tailwindcss";
+/* Tokens, components and Tailwind itself come from @flornkm/ui (which also
+   bundles shadow-plugin); this page adds the plugin it demos on top. */
+@import "@flornkm/ui/styles.css";
+@import "@flornkm/ui/fonts.css";
 @import "dither-plugin";
-@import "shadow-plugin";
-
-/* Drive `dark:` off a class instead of the media query, so the toggle in the
-   header can override the system setting. The inline script in index.html puts
-   the class on <html> before the first paint. */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* Brand fonts, served from cdn.floriankiem.com (see flornkm/cdn).
-   Haas Recast is licensed (Dalton Maag, Host & Link) — do not copy
-   the font files into this repo. */
-@font-face {
-  font-family: "Haas Recast";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("https://cdn.floriankiem.com/fonts/haas-recast/v1/HaasRecastVF.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Commit Mono";
-  font-style: normal;
-  font-weight: 200 700;
-  font-display: swap;
-  src: url("https://cdn.floriankiem.com/fonts/commit-mono/v1/commit-mono-var.woff2") format("woff2");
-}
 
 @theme {
   --font-sans: "Haas Recast", system-ui, sans-serif;
   --font-mono: "Commit Mono", ui-monospace, monospace;
 }
 
+/* This page keeps its own body look rather than the package's defaults. */
 body {
-  @apply antialiased bg-white dark:bg-black dark:text-white text-sm font-[450];
+  @apply antialiased bg-white text-black dark:bg-black dark:text-white text-sm font-[450];
+  text-wrap: wrap;
+  font-variant-numeric: normal;
 }
 
 h1,
